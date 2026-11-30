@@ -590,7 +590,7 @@
         <span class="mono-pill">lp.grosso-university.com/*</span>
         <span style="opacity:0.6;">•</span>
         <span>KAOS Lead Ingest:</span>
-        <span style="color:#10B981; font-weight:700;">ACTIVE (whsec_g_***)</span>
+        <span style="color:#10B981; font-weight:700;">ACTIVE (Server-Side Proxy)</span>
       </div>
       <div class="ribbon-right">
         <span>Production Cloud Run</span>
@@ -900,10 +900,10 @@
           <div style="background:var(--bg-input); padding:1.5rem; border-radius:1rem; border:1px solid var(--border-hairline);">
             <h3 style="font-size:1.15rem; color:var(--grosso-gold-bright); margin-bottom:0.75rem;">1. KAOS Lead Ingest Webhook</h3>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">All forms submit directly to the verified KAOS Universal Lead Ingest endpoint:</p>
-            <pre style="background:var(--bg-canvas); padding:0.85rem; border-radius:8px; font-size:0.75rem; color:#A5B4FC; overflow-x:auto;">POST https://kaos-gu.com/api/webhooks/lead-ingest
+            <pre style="background:var(--bg-canvas); padding:0.85rem; border-radius:8px; font-size:0.75rem; color:#A5B4FC; overflow-x:auto;">POST /api/webhooks/lead-ingest
 Headers:
   Content-Type: application/json
-  x-webhook-secret: whsec_g_a42ja9qcyk (or GU_API_KEY)</pre>
+  (Server-side GU_API_KEY injected privately by server.py)</pre>
           </div>
 
           <div style="background:var(--bg-input); padding:1.5rem; border-radius:1rem; border:1px solid var(--border-hairline);">

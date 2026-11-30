@@ -450,8 +450,8 @@
   <script>
     (function() {
       const form = document.getElementById('playbookForm');
-      const KAOS_WEBHOOK = 'https://kaos-gu.com/api/webhooks/lead-ingest';
-      const KAOS_SECRET = window.GU_API_KEY || 'whsec_g_a42ja9qcyk';
+      const KAOS_WEBHOOK = '/api/webhooks/lead-ingest';
+      const KAOS_SECRET = '';
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();

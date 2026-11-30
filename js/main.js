@@ -4,15 +4,9 @@
 // KAOS handles CRM contact creation, event attribution, and downstream GHL sync.
 // ============================================================================
 
-// KAOS Universal Lead Ingest Webhook
-var KAOS_WEBHOOK_URL = 'https://kaos-gu.com/api/webhooks/lead-ingest';
-
-// Webhook Secret / API Key:
-// In Cloud Run, GU_API_KEY can be set via environment variable (or window.GU_API_KEY).
-// Defaults to the verified Grosso KAOS webhook secret key.
-var KAOS_SECRET = (typeof window !== 'undefined' && (window.GU_API_KEY || window.KAOS_SECRET))
-  ? (window.GU_API_KEY || window.KAOS_SECRET)
-  : 'whsec_g_a42ja9qcyk';
+// KAOS Universal Lead Ingest Webhook (proxied server-side via /api/webhooks/lead-ingest)
+var KAOS_WEBHOOK_URL = '/api/webhooks/lead-ingest';
+var KAOS_SECRET = '';
 
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.querySelector('#rsvp-form') || document.querySelector('#rsvpForm') || document.querySelector('form');

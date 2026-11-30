@@ -480,8 +480,6 @@
   <script>
     (function() {
       const KAOS_WEBHOOK = "https://www.kymainfostructure.com/api/webhooks/biz_yBnzWzhY6YWvQOAOsATFZa7AJAc2/e0bc3f2a-b26b-422f-bf05-cf2aec2f3867";
-      const KAOS_LEAD_INGEST = "https://kaos-gu.com/api/webhooks/lead-ingest";
-      const KAOS_API_KEY = window.GU_API_KEY || "whsec_112d6b17657110a106f829c5e6134bebbd74428cf012b489";
       const RESULTS_PAGE = "/results-page";
       const BENCHMARK = 0.50; // Grosso 50% Close Rate Standard
 
@@ -595,18 +593,9 @@
           localStorage.setItem('grosso_revenue_leak_data', JSON.stringify(payload));
         } catch (_) {}
 
-        // 1. Post to BOTH KAOS Universal Lead Ingest (New Lead Entry / Attribution Source) AND Dedicated KAOS Webhook
+        // 1. Post to Dedicated KAOS Webhook + Server-Side Lead Ingest (/api/leads)
         try {
           await Promise.allSettled([
-            fetch(KAOS_LEAD_INGEST, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-webhook-secret': KAOS_API_KEY
-              },
-              body: JSON.stringify(payload),
-              keepalive: true
-            }),
             fetch(KAOS_WEBHOOK, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },

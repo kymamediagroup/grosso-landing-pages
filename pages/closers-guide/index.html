@@ -1345,10 +1345,9 @@
       }
     });
 
-    // Configuration for KAOS Lead-Ingest & Campaign Attribution
+    // Configuration for KAOS Lead-Ingest & Campaign Attribution (proxied server-side via /api/webhooks/lead-ingest)
     window.KAOS_CONFIG = {
-      endpoint: 'https://kaos-gu.com/api/webhooks/lead-ingest',
-      apiKey: window.GU_API_KEY || 'whsec_112d6b17657110a106f829c5e6134bebbd74428cf012b489',
+      endpoint: '/api/webhooks/lead-ingest',
       source: 'Gated Closers Guide',
       ghlWebhook: 'https://services.leadconnectorhq.com/hooks/yVTSEVHcSFDQLleBwxzs/webhook-trigger/3302dd18-7e02-4827-9caf-cb627adeb13c',
       thankYouUrl: '/thank-you-9283-6928-5763'

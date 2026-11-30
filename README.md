@@ -99,6 +99,6 @@ grosso-landing/
 
 All landing page forms dispatch lead records directly to the **KAOS Universal Lead Ingest** endpoint:
 - **Endpoint**: `https://kaos-gu.com/api/webhooks/lead-ingest`
-- **Header**: `x-webhook-secret: <GU_API_KEY>` (Defaults to verified secret `whsec_g_a42ja9qcyk`)
+- **Header**: `x-webhook-secret: <GU_API_KEY>` (Injected server-side via Cloud Run environment variable)
 - **Method**: `POST`
 - **Payload Fields**: `source`, `event_name`, `first_name`, `last_name`, `email`, `phone`, `company`, `page_url`, `utm_source`, `utm_campaign`, `notes`.

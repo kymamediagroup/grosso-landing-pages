@@ -2,10 +2,8 @@
 // Posts to KAOS Universal Lead Ingest and redirects to Calendly / Booking
 
 (function () {
-  var KAOS_WEBHOOK_URL = 'https://kaos-gu.com/api/webhooks/lead-ingest';
-  var KAOS_SECRET = (typeof window !== 'undefined' && (window.GU_API_KEY || window.KAOS_SECRET))
-    ? (window.GU_API_KEY || window.KAOS_SECRET)
-    : 'whsec_g_a42ja9qcyk';
+  var KAOS_WEBHOOK_URL = '/api/webhooks/lead-ingest';
+  var KAOS_SECRET = '';
 
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('leadForm');

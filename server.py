@@ -13,10 +13,11 @@ import time
 import base64
 import mimetypes
 from urllib.parse import urlparse, parse_qs
+from urllib.request import Request, urlopen
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 PORT = int(os.environ.get('PORT', 8080))
-GU_API_KEY = os.environ.get('GU_API_KEY', 'whsec_112d6b17657110a106f829c5e6134bebbd74428cf012b489')
+GU_API_KEY = os.environ.get('GU_API_KEY', '')
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REGISTRY_FILE = os.path.join(BASE_DIR, 'data', 'registry.json')
 PAGES_DIR = os.path.join(BASE_DIR, 'pages')
@@ -213,9 +214,9 @@ def generate_landing_page_html(page_data):
       }};
 
       try {{
-        await fetch('https://kaos-gu.com/api/webhooks/lead-ingest', {{
+        await fetch('/api/leads', {{
           method: 'POST',
-          headers: {{ 'Content-Type': 'application/json', 'x-webhook-secret': window.GU_API_KEY || 'whsec_g_a42ja9qcyk' }},
+          headers: {{ 'Content-Type': 'application/json' }},
           body: JSON.stringify(payload)
         }});
       }} catch (_) {{}}
@@ -260,10 +261,9 @@ class GrossoRouterHandler(SimpleHTTPRequestHandler):
             self.wfile.write(b'OK')
             return
 
-        # 2. Dynamic config.js
+        # 2. Dynamic config.js (never expose GU_API_KEY to browser client)
         if path == '/config.js':
             body = (
-                f'window.GU_API_KEY = "{GU_API_KEY}";\n'
                 f'window.BASE_URL = "https://lp.grosso-university.com";\n'
             ).encode('utf-8')
             self.send_response(200)
@@ -403,8 +403,8 @@ class GrossoRouterHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
-        # Lead Ingest API (Dual-ingest with KAOS)
-        if path == '/api/leads' or path == '/api/lead-capture':
+        # Lead Ingest API (Server-side forwarding to KAOS so GU_API_KEY is never exposed in browser)
+        if path in ['/api/leads', '/api/lead-capture', '/api/webhooks/lead-ingest']:
             content_length = int(self.headers.get('Content-Length', 0))
             post_data = self.rfile.read(content_length)
             try:
@@ -412,6 +412,25 @@ class GrossoRouterHandler(SimpleHTTPRequestHandler):
             except Exception as e:
                 self.send_json_error(400, f'Invalid JSON payload: {e}')
                 return
+
+            # Server-side proxy to KAOS lead-ingest using private GU_API_KEY env var
+            kaos_forwarded = False
+            if GU_API_KEY:
+                try:
+                    req = Request(
+                        'https://kaos-gu.com/api/webhooks/lead-ingest',
+                        data=post_data,
+                        headers={
+                            'Content-Type': 'application/json',
+                            'x-webhook-secret': GU_API_KEY,
+                            'User-Agent': 'GrossoLandingServer/1.0'
+                        },
+                        method='POST'
+                    )
+                    with urlopen(req, timeout=8) as _:
+                        kaos_forwarded = True
+                except Exception as err:
+                    print(f"Server-side KAOS lead-ingest notice: {err}")
 
             leads_file = os.path.join(BASE_DIR, 'data', 'leads.json')
             leads_data = []

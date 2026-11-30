@@ -452,14 +452,6 @@
 
       try {
         await Promise.allSettled([
-          fetch('https://kaos-gu.com/api/webhooks/lead-ingest', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-webhook-secret': window.GU_API_KEY || 'whsec_g_a42ja9qcyk'
-            },
-            body: JSON.stringify(payload)
-          }),
           fetch('/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

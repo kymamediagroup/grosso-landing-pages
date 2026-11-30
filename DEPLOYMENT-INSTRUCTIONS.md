@@ -19,7 +19,7 @@ gcloud run deploy grosso-lp-dashboard \
   --source . \
   --region us-central1 \
   --allow-unauthenticated \
-  --set-env-vars GU_API_KEY=whsec_g_a42ja9qcyk
+  --set-env-vars GU_API_KEY=<YOUR_PRIVATE_GU_API_KEY>
 ```
 
 Cloud Run will build the container from `Dockerfile` and start `server.py` on port 8080.
