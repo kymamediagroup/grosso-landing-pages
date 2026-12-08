@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060911" />
+  <title>Leave a Review | Grosso University</title>
+  <!-- Simpli.fi Pixel Tag -->
+  <script async src='https://tag.simpli.fi/sifitag/4a187475-8ae5-41b0-a1e0-5bc3606437ee'></script>
+  <meta name="description" content="Thank you for attending Grosso University! Share your experience and leave a review on Google, Facebook, or Yelp." />
+  <link rel="icon" type="image/png" href="/assets/brand/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/brand/grosso-brand.css" />
+  <style>
+    :root {
+      --bg-obsidian: #060911;
+      --bg-navy: #0B1222;
+      --bg-card: rgba(15, 24, 44, 0.88);
+      --bg-card-hover: rgba(22, 34, 62, 0.96);
+      --gold: #A3814E;
+      --gold-bright: #C5A26D;
+      --gold-light: #E8CFA3;
+      --blue: #4D6FA2;
+      --blue-bright: #688EC7;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-gold: rgba(197, 162, 109, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(163, 129, 78, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 15% 25%, rgba(77, 111, 162, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(163, 129, 78, 0.10) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    /* Top Accent Ribbon */
+    .top-accent {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #4D6FA2 0%, #C5A26D 50%, #4D6FA2 100%);
+    }
+
+    /* Main Mobile-First Container */
+    .hub-container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1.75rem;
+      width: 100%;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(163, 129, 78, 0.14);
+      border: 1px solid rgba(197, 162, 109, 0.38);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 16px rgba(163, 129, 78, 0.15);
+    }
+
+    .rating-pill .stars {
+      color: #FBBF24;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.65rem, 5.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #F5E6CC 0%, #C5A26D 50%, #A3814E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 440px;
+      line-height: 1.55;
+    }
+
+    /* Platform Cards Stack */
+    .platforms-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 0 0.25rem 0.2rem;
+    }
+
+    .section-label span.tap-hint {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .review-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      padding: 1.15rem 1.2rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.15rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 60%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .review-card:hover,
+    .review-card:focus-visible {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7), 0 0 22px rgba(163, 129, 78, 0.2);
+      outline: none;
+    }
+
+    .review-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Platform Icon Box */
+    .platform-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .platform-icon.google-bg {
+      background: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .platform-icon.fb-bg {
+      background: #1877F2;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .platform-icon.yelp-bg {
+      background: #FF1A1A;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .platform-icon.bbb-bg {
+      background: #005A78;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .platform-icon.tp-bg {
+      background: #00B67A;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Card Content */
+    .platform-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .platform-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.18rem;
+    }
+
+    .platform-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .platform-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .platform-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.73rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    /* Action CTA Button inside Card — Equal weight across all platforms */
+    .platform-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #C5A26D 0%, #A3814E 100%);
+      color: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px -4px rgba(163, 129, 78, 0.38);
+      transition: all 0.2s ease;
+    }
+
+    .review-card:hover .platform-cta {
+      transform: translateX(2px);
+      filter: brightness(1.06);
+    }
+
+    /* Sub-links for alternate opening (e.g., Maps App vs Direct Write Review) */
+    .card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sub-link-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.85rem;
+      background: rgba(15, 24, 44, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      border-radius: 0.65rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .sub-link-bar a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .sub-link-bar a:hover {
+      text-decoration: underline;
+      color: var(--gold-light);
+    }
+
+    /* Helpful Prompts Accordion / Box */
+    .prompts-card {
+      width: 100%;
+      background: rgba(14, 22, 40, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .prompts-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+    }
+
+    .prompts-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .prompt-chip {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: rgba(77, 111, 162, 0.14);
+      border: 1px solid rgba(77, 111, 162, 0.28);
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    /* Event / Workshop QR Code Kit Section */
+    .qr-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 1rem;
+    }
+
+    .qr-toggle-btn:hover {
+      background: rgba(163, 129, 78, 0.14);
+      border-color: var(--border-gold);
+      color: #FFFFFF;
+    }
+
+    .qr-drawer {
+      display: none;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .qr-drawer.open {
+      display: block;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFFFF;
+      padding: 1.15rem;
+      border-radius: 1rem;
+      margin: 0.85rem auto 1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .qr-frame img,
+    .qr-frame canvas {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    .qr-caption {
+      color: #060911;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.55rem;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .qr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .qr-btn.primary {
+      background: linear-gradient(135deg, #C5A26D 0%, #A3814E 100%);
+      color: #060911;
+      border-color: transparent;
+    }
+
+    .qr-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      width: 100%;
+    }
+
+    footer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    /* Print Poster Mode (when printing the QR code for workshops/tables) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #060911 !important;
+      }
+      .platforms-section, .prompts-card, .qr-toggle-btn, .qr-actions, .top-accent {
+        display: none !important;
+      }
+      .qr-drawer {
+        display: block !important;
+        background: #FFFFFF !important;
+        border: 2px solid #A3814E !important;
+        box-shadow: none !important;
+      }
+      .logo-img {
+        filter: invert(1) hue-rotate(180deg);
+      }
+      h1, h1 span, .hero-sub {
+        color: #060911 !important;
+        -webkit-text-fill-color: #060911 !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hub-container {
+        padding: 1.5rem 1rem 2.5rem;
+      }
+      .review-card {
+        padding: 1rem;
+        gap: 0.85rem;
+      }
+      .platform-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+      }
+      .platform-name {
+        font-size: 0.98rem;
+      }
+      .platform-cta {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent"></div>
+
+  <main class="hub-container">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="logo-wrap">
+        <img src="/assets/brand/logo-white.png" alt="Grosso University" class="logo-img" />
+      </div>
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <span>5.0 Rating &bull; 500+ Verified Reviews</span>
+      </div>
+      <h1>How Was Your <span>Grosso Experience?</span></h1>
+      <p class="hero-sub">
+        Thank you for training with us! Tap the platform where you’re most comfortable below to share your feedback in under 60 seconds.
+      </p>
+    </header>
+
+    <!-- Review Links Stack -->
+    <section class="platforms-section" aria-label="Choose a review platform">
+      <div class="section-label">
+        <span>Select Your Preferred Platform</span>
+        <span class="tap-hint">Tap to Open &rarr;</span>
+      </div>
+
+      <!-- 1. Google Reviews (Direct Review Modal + Maps App Option) -->
+      <div class="card-group">
+        <a
+          href="https://search.google.com/local/writereview?placeid=ChIJlyzkS9q7D4gRRab-erMt4UU"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-card"
+          id="link-google-review"
+        >
+          <div class="platform-icon google-bg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-title-row">
+              <span class="platform-name">Google</span>
+            </div>
+            <p class="platform-desc">Share your experience on Google Reviews</p>
+            <div class="platform-meta">
+              <span>Direct to 5-Star Review Box</span>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Review
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <div class="sub-link-bar">
+          <span>Prefer the Google Maps mobile app?</span>
+          <a href="https://www.google.com/maps/place/Grosso+University,+LLC/@43.2015538,-89.3314942,17z/data=!3m1!4b1!4m6!3m5!1s0x880fbbda4be42c97:0x45e12db37afea645!8m2!3d43.2015538!4d-89.3314942!16s%2Fg%2F11hm_trdv5?entry=ttu" target="_blank" rel="noopener noreferrer">
+            Open in Google Maps &nearr;
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Facebook Reviews -->
+      <div class="card-group">
+        <a
+          href="https://www.facebook.com/GrossoUniversity/reviews"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-card"
+          id="link-facebook-review"
+        >
+          <div class="platform-icon fb-bg" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-title-row">
+              <span class="platform-name">Facebook</span>
+            </div>
+            <p class="platform-desc">Recommend @GrossoUniversity on Facebook</p>
+            <div class="platform-meta">
+              <span>Direct to Reviews Tab</span>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Review
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <div class="sub-link-bar">
+          <span>Opening inside the Facebook app?</span>
+          <a href="https://www.facebook.com/GrossoUniversity" target="_blank" rel="noopener noreferrer">
+            Open Main Page &nearr;
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Yelp Reviews -->
+      <div class="card-group">
+        <a
+          href="https://www.yelp.com/biz/grosso-university-windsor"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-card"
+          id="link-yelp-review"
+        >
+          <div class="platform-icon yelp-bg" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12.062 11.23c-.338-.205-.562-.542-.562-.937V2.19c0-.664.67-1.15 1.307-.948l3.52 1.116c.62.196.956.867.74 1.48-.02.056-.044.11-.073.162l-3.68 6.84c-.26.484-.825.672-1.252.39zM9.84 12.712l-6.115-2.66c-.608-.265-.89-.97-.61-1.572l1.62-3.48c.28-.602 1.006-.853 1.594-.55l5.424 2.796c.56.288.765.974.448 1.516-.258.442-.794.618-1.36.95zM10.15 14.95l-4.29 5.01c-.433.505-1.196.557-1.694.115l-2.68-2.38c-.498-.442-.535-1.206-.082-1.694l4.61-4.96c.44-.474 1.18-.51 1.66-.08.48.43.516 1.17.076 1.65l2.4 2.34zM13.68 15.16l2.42 6.22c.24.618-.075 1.314-.697 1.542l-3.36 1.23c-.622.228-1.312-.1-1.528-.726l-2.06-5.98c-.208-.604.116-1.264.72-1.472.604-.208 1.264.116 1.472.72l3.033-1.534zM14.82 13.11l6.45-1.54c.644-.154 1.29.252 1.432.898l.77 3.5c.142.646-.274 1.284-.922 1.416l-6.52 1.33c-.63.128-1.246-.282-1.374-.912-.128-.63.282-1.246.912-1.374l-.748-3.318z"/>
+            </svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-title-row">
+              <span class="platform-name">Yelp</span>
+            </div>
+            <p class="platform-desc">Leave a review on Yelp (Windsor, WI)</p>
+            <div class="platform-meta">
+              <span>Opens Yelp App or Mobile Web</span>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Review
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <div class="sub-link-bar">
+          <span>Want to jump straight to the Yelp star composer?</span>
+          <a href="https://www.yelp.com/writeareview/biz/grosso-university-windsor" target="_blank" rel="noopener noreferrer">
+            Direct Write-a-Review &nearr;
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Better Business Bureau (BBB) — Ready to activate when listing is live (set BBB_REVIEW_URL in script below) -->
+      <div class="card-group is-hidden" id="group-bbb-review">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-card"
+          id="link-bbb-review"
+        >
+          <div class="platform-icon bbb-bg" aria-hidden="true">
+            <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.95rem; color:#FFFFFF; letter-spacing:0.03em;">BBB</span>
+          </div>
+          <div class="platform-info">
+            <div class="platform-title-row">
+              <span class="platform-name">Better Business Bureau</span>
+            </div>
+            <p class="platform-desc">Submit a verified customer review on BBB.org</p>
+            <div class="platform-meta">
+              <span>BBB Wisconsin Business Profile</span>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Review
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- 5. Trustpilot — Ready to activate when listing is live (set TRUSTPILOT_REVIEW_URL in script below) -->
+      <div class="card-group is-hidden" id="group-trustpilot-review">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-card"
+          id="link-trustpilot-review"
+        >
+          <div class="platform-icon tp-bg" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-title-row">
+              <span class="platform-name">Trustpilot</span>
+            </div>
+            <p class="platform-desc">Rate your training experience on Trustpilot</p>
+            <div class="platform-meta">
+              <span>Direct Star Rating Composer</span>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Review
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Review Inspiration Prompts -->
+    <aside class="prompts-card" aria-label="Review topic ideas">
+      <div class="prompts-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+        <span>Not sure what to mention? Here are quick ideas:</span>
+      </div>
+      <div class="prompts-tags">
+        <span class="prompt-chip">Biggest takeaway from the workshop</span>
+        <span class="prompt-chip">Your trainer or speaker</span>
+        <span class="prompt-chip">The 11-Step Selling System</span>
+        <span class="prompt-chip">Overcoming objections</span>
+        <span class="prompt-chip">The Windsor Training Facility</span>
+      </div>
+    </aside>
+
+    <!-- Event QR Code Generator & Download Drawer -->
+    <button type="button" class="qr-toggle-btn" id="qrToggleBtn" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+      <span>Show Event QR Code &amp; Print Kit</span>
+    </button>
+
+    <div class="qr-drawer" id="qrDrawer">
+      <h2 style="font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">
+        Workshop &amp; Event QR Code
+      </h2>
+      <p style="font-size:0.8rem; color:var(--text-secondary);">
+        Scan with any iPhone or Android camera to open this review hub:
+      </p>
+      <div class="qr-frame">
+        <img
+          id="qrImage"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&color=07152B&bgcolor=FFFFFF&ecc=H&data=https%3A%2F%2Flp.grosso-university.com%2Freviews"
+          alt="Scan to Leave a Review for Grosso University"
+          crossorigin="anonymous"
+        />
+        <span class="qr-caption">SCAN TO REVIEW GROSSO UNIVERSITY</span>
+      </div>
+      <div style="font-size:0.75rem; color:var(--gold-light); font-family:monospace; margin-bottom:0.65rem;" id="qrUrlLabel">
+        https://lp.grosso-university.com/reviews
+      </div>
+      <div class="qr-actions">
+        <a
+          id="downloadQrBtn"
+          href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=16&color=07152B&bgcolor=FFFFFF&ecc=H&format=png&data=https%3A%2F%2Flp.grosso-university.com%2Freviews"
+          download="grosso-university-reviews-qr.png"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="qr-btn primary"
+        >
+          Download High-Res PNG
+        </a>
+        <button type="button" class="qr-btn" onclick="window.print()">
+          Print Table Tent / Slide
+        </button>
+        <button type="button" class="qr-btn" id="copyLinkBtn">
+          Copy Page URL
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Grosso University, LLC &bull; 4300 Duraform Ln, Suite B, Windsor, WI 53598
+  </footer>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // OPTIONAL ADDITIONAL PLATFORMS (BBB & Trustpilot)
+      // Paste the live URLs inside the quotes below whenever listings are ready.
+      // Leaving them empty ('') keeps the cards cleanly hidden on the live page.
+      // =========================================================================
+      const OPTIONAL_LINKS = {
+        bbb: '',        // e.g. 'https://www.bbb.org/us/wi/windsor/profile/.../customer-reviews'
+        trustpilot: ''  // e.g. 'https://www.trustpilot.com/evaluate/grossouniversity.com'
+      };
+
+      if (OPTIONAL_LINKS.bbb) {
+        const bbbGroup = document.getElementById('group-bbb-review');
+        const bbbLink = document.getElementById('link-bbb-review');
+        if (bbbGroup && bbbLink) {
+          bbbLink.href = OPTIONAL_LINKS.bbb;
+          bbbGroup.classList.remove('is-hidden');
+        }
+      }
+
+      if (OPTIONAL_LINKS.trustpilot) {
+        const tpGroup = document.getElementById('group-trustpilot-review');
+        const tpLink = document.getElementById('link-trustpilot-review');
+        if (tpGroup && tpLink) {
+          tpLink.href = OPTIONAL_LINKS.trustpilot;
+          tpGroup.classList.remove('is-hidden');
+        }
+      }
+
+      const toggleBtn = document.getElementById('qrToggleBtn');
+      const drawer = document.getElementById('qrDrawer');
+      const copyBtn = document.getElementById('copyLinkBtn');
+      const qrImage = document.getElementById('qrImage');
+      const downloadBtn = document.getElementById('downloadQrBtn');
+      const urlLabel = document.getElementById('qrUrlLabel');
+
+      // Use production URL by default, or current origin if on custom host
+      const prodUrl = 'https://lp.grosso-university.com/reviews';
+      const activeUrl = (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+        ? window.location.origin + window.location.pathname
+        : prodUrl;
+
+      const encoded = encodeURIComponent(activeUrl);
+      qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&color=07152B&bgcolor=FFFFFF&ecc=H&data=' + encoded;
+      downloadBtn.href = 'https://api.qrserver.com/v1/create-qr-code/?size=1200x1200&margin=16&color=07152B&bgcolor=FFFFFF&ecc=H&format=png&data=' + encoded;
+      urlLabel.textContent = activeUrl;
+
+      // Auto-open QR drawer if ?qr=1 is in the query string
+      if (window.location.search.indexOf('qr=1') !== -1) {
+        drawer.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isOpen = drawer.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(activeUrl).then(function () {
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = prev; }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

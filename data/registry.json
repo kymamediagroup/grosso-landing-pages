@@ -11,6 +11,39 @@
   },
   "pages": [
     {
+      "slug": "reviews",
+      "title": "Grosso University Event & Workshop Review Hub",
+      "subtitle": "Scan the QR code or tap your preferred platform to share your Grosso University experience.",
+      "headline": "How Was Your Grosso Experience?",
+      "description": "Mobile-first QR code review link landing page for workshops and live events. Connects attendees directly to Google Reviews, Facebook Recommendations, and Yelp.",
+      "category": "Event / Reviews",
+      "adPlatform": "QR Code & Event Signage",
+      "campaignName": "GU_WORKSHOP_REVIEWS_QR_2026",
+      "targetAudience": "Workshop Attendees, Coaching Clients & Event Guests",
+      "hook": "Thank you for training with us! Tap the platform where you’re most comfortable to share your feedback in under 60 seconds.",
+      "offerType": "Review Link Hub / QR Code",
+      "ctaText": "Leave a Review",
+      "heroImage": "/assets/brand/logo-white.png",
+      "status": "live",
+      "conversionGoal": "Verified Platform Reviews (Google, Facebook, Yelp)",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "accentColor": "#A3814E",
+      "url": "https://lp.grosso-university.com/reviews",
+      "stats": {
+        "traffic": "0",
+        "leads": "0",
+        "cvr": "0.0%",
+        "activeAds": 1
+      },
+      "utmDefaults": {
+        "utm_source": "qr_code",
+        "utm_medium": "workshop",
+        "utm_campaign": "event_reviews"
+      },
+      "tags": ["QR Code", "Workshop Reviews", "Google Reviews", "Facebook", "Yelp"]
+    },
+    {
       "slug": "revenue-leak-quiz",
       "title": "The Grosso U Revenue Leak Diagnostic",
       "subtitle": "Discover exactly how much revenue your team is leaving behind!",
